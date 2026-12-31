@@ -1,0 +1,13 @@
+build/
+Shell/build/
+yolo.config.json
+Shell/Info.plist
+Shell/Shell.xcodeproj/
+Shell/ShellUI.xcodeproj/
+Shell/UITest-Info.plist
+/CLAUDE.local.md
+/AGENTS.override.md
+*.xcuserstate
+xcuserdata/
+.DS_Store
+.claude/worktrees/

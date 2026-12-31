@@ -1,0 +1,23 @@
+{
+  "version": 1,
+  "title": "Before you use Yolo",
+  "items": [
+    {
+      "title": "AI writes and runs code on your Mac",
+      "text": "Yolo keeps it away from the internet and most of your files, but no protection is perfect."
+    },
+    {
+      "title": "Your prompts and app code are sent to an AI provider",
+      "text": "Like Anthropic or OpenAI, depending on which one you choose."
+    },
+    {
+      "title": "You are working with code. Be careful what you merge.",
+      "text": "You can use Yolo to build apps. You can also use Yolo to modify Yolo itself. That is by design, and it is risky. Be careful what you merge."
+    },
+    {
+      "title": "Yolo apps can ask for system permissions",
+      "text": "Like photos, microphone, really whatever you can imagine. Yolo asks you separately for each app."
+    }
+  ],
+  "accept": "I accept these risks"
+}

@@ -1,0 +1,24 @@
+{
+  "name": "yolo",
+  "version": "0.8.0",
+  "private": true,
+  "type": "module",
+  "description": "One iOS shell app, apps served from the Mac, native APIs as bridges. Zero dependencies.",
+  "homepage": "https://yolo.savinay.org",
+  "bin": {
+    "yolo": "bin/yolo.mjs"
+  },
+  "scripts": {
+    "serve": "node host/serve.mjs",
+    "test": "node --test \"test/*.test.mjs\" \"apps/*/test/*.test.mjs\"",
+    "test:platform": "node --test \"test/*.test.mjs\"",
+    "test:build": "node host/build.mjs test",
+    "check-apps": "node host/app-check.mjs",
+    "xcodeproj": "node scripts/gen-xcodeproj.mjs",
+    "install-phone": "host/install.sh",
+    "setup": "node host/setup.mjs",
+    "update": "node host/update.mjs",
+    "move-apps": "node host/move-apps.mjs"
+  },
+  "license": "MIT"
+}

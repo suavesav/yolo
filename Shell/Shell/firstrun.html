@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Yolo</title>
+<style>
+:root{--bg:#f5f4f0;--ground:#f5f4f0;--tile:#fff;--tile2:#eceae4;--ink:#1c1c1e;--dim:#6f6f78;--amber:#a06400;--on-amber:#fff;--bad:#c2402e;--on:#1a64c0;--mute:#c9c7bf;--det:#6f6f78;--btn:#fff;--btnsh:0 1px 2px rgba(0,0,0,.1);--scrim:rgba(0,0,0,.35)}
+@media (prefers-color-scheme: dark){:root{--bg:#1c1c1e;--ground:#000;--tile:#2c2c2e;--tile2:#3a3a3d;--ink:#f2f2f5;--dim:#9a9aa3;--amber:#f0ad1f;--on-amber:#1c1c1e;--bad:#ff7b74;--on:#8ab4ff;--mute:#55555c;--det:#6c6c74;--btn:#3a3a3d;--btnsh:none;--scrim:rgba(0,0,0,.5)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{margin:0;background:var(--ground);color:var(--ink);font:400 17px/1.4 "Avenir Next",Avenir,-apple-system,system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body.err{background:var(--bg)}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;margin:0}
+
+#welcome{position:absolute;left:0;right:0;top:40%;margin-top:-60px;text-align:center}
+.fly{display:inline-block;width:120px;height:120px;animation:fly .85s cubic-bezier(.15,.85,.25,1) both}
+.fly svg{width:120px;height:120px;overflow:visible}
+.streak{animation:streak 1.2s both}
+.t{animation:pulse .9s ease-in-out 1.3s infinite alternate}
+.t2{animation-delay:1.45s}.t3{animation-delay:1.6s}
+.word{font-weight:600;font-size:40px;letter-spacing:.02em;margin-top:8px;animation:up .5s 1s both}
+.status{color:var(--dim);font-size:15px;margin-top:12px;animation:up .4s 1.5s both}
+.out .fly{animation:exit .5s cubic-bezier(.6,0,.9,.5) forwards}
+.out .word,.out .status{animation:gone .25s forwards}
+.gone{animation:gone .3s forwards}
+@keyframes fly{0%{transform:translate(-60vw,60vw) scale(.7);opacity:0}15%{opacity:1}62%{transform:translate(9px,-9px) scale(1.06)}100%{transform:none}}
+@keyframes streak{0%{opacity:1}55%{opacity:.9}100%{opacity:0}}
+@keyframes pulse{from{stroke-dashoffset:0}to{stroke-dashoffset:.4}}
+@keyframes up{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes exit{to{transform:translate(90vw,-90vw)}}
+@keyframes gone{to{opacity:0}}
+@keyframes show{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .fly{animation:show .4s both}.streak{display:none}.t{animation:none}
+  .out .fly{animation:gone .3s forwards}
+}
+
+#error{position:absolute;inset:0;display:flex;flex-direction:column;max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 56px) 24px calc(env(safe-area-inset-bottom) + 20px);animation:show .3s both;overflow-y:auto}
+#error svg{width:58px;height:58px;margin-bottom:18px;flex:none}
+h1{font-size:24px;line-height:1.2;margin:0 0 8px}
+#body{color:var(--dim);margin:0 0 18px;overflow-wrap:anywhere}
+.st{background:var(--tile);border-radius:14px;padding:12px 14px;margin-bottom:8px;display:flex;gap:12px;align-items:flex-start;font-size:16px}
+.st b{flex:none;width:24px;height:24px;border-radius:50%;background:var(--tile2);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center}
+.st span{min-width:0;overflow-wrap:anywhere}
+.st small{display:block;color:var(--dim);font-size:14px}
+.st code{font:.9em ui-monospace,Menlo,monospace;-webkit-user-select:text;user-select:text}
+.sp{flex:1;min-height:18px}
+.btn{display:block;width:100%;min-height:50px;border-radius:14px;font-weight:600;background:var(--btn);box-shadow:var(--btnsh);margin-top:10px}
+.btn.primary{background:var(--amber);color:var(--on-amber);box-shadow:none}
+.btn:disabled{opacity:.5}
+#det{font:12px/1.4 ui-monospace,Menlo,monospace;color:var(--det);margin:14px 0 0;overflow-wrap:anywhere}
+
+#sheet{position:fixed;inset:0;background:var(--scrim);display:flex;align-items:flex-end}
+#sheet form{width:100%;background:var(--tile);border-radius:22px 22px 0 0;padding:20px 20px calc(env(safe-area-inset-bottom) + 20px)}
+#sheet label{display:block;font-weight:600;margin-bottom:10px}
+#addr{display:block;width:100%;background:var(--bg);border:0;border-radius:14px;padding:13px 14px;color:var(--ink);font:15px ui-monospace,Menlo,monospace;outline:0;-webkit-user-select:text;user-select:text}
+#serr{color:var(--bad);font-size:14px;margin:10px 0 0;overflow-wrap:anywhere}
+</style></head>
+<body>
+<div id="welcome" hidden>
+  <div class="fly"><svg viewBox="0 0 24 24" fill="none" style="stroke:var(--amber)" stroke-width="2" stroke-linecap="round">
+    <defs><linearGradient id="sg" gradientUnits="userSpaceOnUse" x1="11" y1="13" x2="-26" y2="50"><stop offset="0" style="stop-color:var(--amber)" stop-opacity=".75"/><stop offset="1" style="stop-color:var(--amber)" stop-opacity="0"/></linearGradient></defs>
+    <line class="streak" x1="11" y1="13" x2="-26" y2="50" stroke="url(#sg)" stroke-width="5"/>
+    <circle cx="16.5" cy="7.5" r="3.6" style="fill:var(--amber)" stroke="none"/>
+    <path class="t t1" pathLength="1" stroke-dasharray="1 1" d="M12.5 11.5L4 20"/>
+    <path class="t t2" pathLength="1" stroke-dasharray="1 1" d="M15 14.5l-4.5 4.5"/>
+    <path class="t t3" pathLength="1" stroke-dasharray="1 1" d="M9.5 9L5 13.5"/>
+  </svg></div>
+  <div class="word">yolo</div>
+  <div class="status">Finding your Mac</div>
+</div>
+<main id="error" hidden>
+  <svg viewBox="0 0 24 24" fill="none" stroke-linecap="round"><circle cx="16.5" cy="7.5" r="2.9" style="stroke:var(--amber)" stroke-width="1.5"/><g style="stroke:var(--mute)" stroke-width="2"><path d="M12.5 11.5L4 20"/><path d="M15 14.5l-4.5 4.5"/><path d="M9.5 9L5 13.5"/></g></svg>
+  <h1 id="title"></h1>
+  <p id="body"></p>
+  <div id="steps"></div>
+  <div class="sp"></div>
+  <button class="btn primary" id="main" type="button"></button>
+  <button class="btn" id="other" type="button"></button>
+  <p id="det"></p>
+</main>
+<div id="sheet" hidden><form novalidate>
+  <label for="addr">Server</label>
+  <input id="addr" type="url" inputmode="url" autocapitalize="none" autocorrect="off" spellcheck="false">
+  <p id="serr" hidden></p>
+  <button class="btn primary" id="save" type="submit">Save</button>
+  <button class="btn" id="cancel" type="button">Cancel</button>
+</form></div>
+<script>
+const STATE = null;
+
+function errorCode(message) {
+  const m = /\((-\d+)\)\s*$/.exec(message || '');
+  return m ? Number(m[1]) : null;
+}
+
+function screenFor(message) {
+  const code = errorCode(message);
+  const text = String(message || '');
+  if (code === -1009 || code === -1020) return {
+    kind: 'offline', main: 'retry', other: null,
+    title: 'This phone is offline',
+    body: 'No Wi-Fi or cellular connection.',
+    steps: [
+      ['Airplane Mode is off'],
+      ['Wi-Fi or cellular is on', 'For cellular, check that Yolo may use it in Settings.'],
+    ],
+  };
+  if (code === -1003 || code === -1006) return {
+    kind: 'tailscale', main: 'retry', other: 'server',
+    title: 'Tailscale looks off on this phone',
+    body: 'Yolo needs it to find your Mac.',
+    steps: [
+      ['Open the Tailscale app and turn it on'],
+      ['Use the same account as on the Mac'],
+    ],
+  };
+  if (code === -1001 || code === -1005) return {
+    kind: 'timeout', main: 'retry', other: 'server',
+    title: "Can't reach your Mac",
+    body: "The Mac didn't answer.",
+    steps: [
+      ['The Mac is awake and online', 'A closed laptop is usually asleep.'],
+      ['The Mac has Tailscale on', 'Its icon is in the menu bar.'],
+      ['This phone has Tailscale on', 'Open the Tailscale app to see.'],
+    ],
+  };
+  if (code === -1004) return {
+    kind: 'down', main: 'retry', other: 'server',
+    title: "Yolo isn't running on your Mac",
+    body: "The Mac answers, but Yolo on it doesn't.",
+    steps: [
+      ['On the Mac, open Terminal in the yolo folder'],
+      ['Run `node bin/yolo.mjs`', 'Your coding agent finds what stopped and starts it again.'],
+    ],
+  };
+  if (text === 'This is not your Mac') return {
+    kind: 'refused', main: 'retry', other: null,
+    title: text,
+    body: "Something else answered at your Mac's address. Nothing was sent to it.",
+    steps: [
+      ['Turn on Tailscale on this phone'],
+      ['New Mac, or set up again?', 'Run `npm run install-phone` on it.'],
+    ],
+  };
+  if (text === 'This app has no key for your Mac') return {
+    kind: 'refused', main: 'retry', other: null,
+    title: text,
+    body: "It can't tell your Mac from another computer, so it connects to none.",
+    steps: [['On the Mac, run `npm run install-phone`']],
+  };
+  if (code === -1022 || code === -1000 || code === -1002 || /^bad server url/.test(text)) return {
+    kind: 'blocked', main: 'server', other: 'retry',
+    title: "This address can't be used",
+    body: 'The phone did not send the request. This app connects only to the Mac it was installed from.',
+    steps: [['On the Mac, run `npm run install-phone`']],
+  };
+  const tls = code !== null && code <= -1200 && code >= -1206;
+  if (tls || /^(manifest: HTTP \d+|bad manifest)/.test(text)) return {
+    kind: 'address', main: 'server', other: 'retry',
+    title: "That address isn't a yolo host",
+    body: 'Something answered, but not yolo.',
+    steps: [
+      ['On the Mac, run `node host/setup.mjs --probe`', 'Its config line has the right address.'],
+      ['Enter it with Change server'],
+    ],
+  };
+  return {
+    kind: 'other', main: 'retry', other: 'server',
+    title: "Couldn't load",
+    body: text || 'No reason given.',
+    steps: [],
+  };
+}
+
+(() => {
+  if (!STATE) return;
+  const $ = (id) => document.getElementById(id);
+  const call = (method, params) => (window.native ? window.native(method, params) : Promise.reject(new Error('no shell')));
+  const LABEL = { retry: 'Try again', server: 'Change server', home: 'Home' };
+  let busy = false;
+
+  function host(url) {
+    try { return new URL(url).host; } catch { return url || ''; }
+  }
+
+  function withCode(tag, text) {
+    const n = document.createElement(tag);
+    text.split('`').forEach((part, i) => {
+      const c = i % 2 ? document.createElement('code') : null;
+      if (c) c.textContent = part;
+      n.append(c || part);
+    });
+    return n;
+  }
+
+  function render(message) {
+    const s = screenFor(message);
+    document.body.className = 'err';
+    $('welcome').hidden = true;
+    $('error').hidden = false;
+    $('title').textContent = s.title;
+    $('body').textContent = s.body;
+    const steps = $('steps');
+    steps.textContent = '';
+    s.steps.forEach(([head, more], i) => {
+      const row = document.createElement('div');
+      row.className = 'st';
+      const n = document.createElement('b');
+      n.textContent = String(i + 1);
+      const t = withCode('span', head);
+      if (more) t.append(withCode('small', more));
+      row.append(n, t);
+      steps.appendChild(row);
+    });
+    const [main, other] = STATE.home ? ['home', null] : [s.main, s.other];
+    for (const [id, act] of [['main', main], ['other', other]]) {
+      const b = $(id);
+      b.hidden = !act;
+      b.disabled = false;
+      b.textContent = LABEL[act] || '';
+      b.onclick = { retry: () => retry(b), server: openSheet, home: goHome }[act];
+    }
+    $('det').textContent = [host(STATE.url || STATE.server), s.kind === 'other' || message === s.title ? '' : message].filter(Boolean).join(' · ');
+  }
+
+  function retry(b) {
+    if (busy) return;
+    busy = true;
+    b.disabled = true;
+    b.textContent = 'Trying';
+    call('shell.sync').then(() => call('shell.reload')).catch((e) => render(e.message)).finally(() => { busy = false; });
+  }
+
+  function goHome() {
+    call('shell.reload').catch((e) => render(e.message));
+  }
+
+  function openSheet() {
+    $('addr').value = STATE.server || '';
+    $('serr').hidden = true;
+    $('sheet').hidden = false;
+    $('addr').focus();
+  }
+
+  $('cancel').onclick = () => { $('sheet').hidden = true; };
+  $('sheet').addEventListener('submit', (ev) => {
+    ev.preventDefault();
+    const url = $('addr').value.trim();
+    if (!url || $('save').disabled) return;
+    $('serr').hidden = true;
+    $('save').disabled = true;
+    call('shell.setServer', { url }).catch((e) => {
+      if (e.message === 'cancelled') return;
+      $('serr').textContent = e.message;
+      $('serr').hidden = false;
+    }).finally(() => { $('save').disabled = false; });
+  });
+
+  window.yoloExit = () => { document.body.classList.add('out'); };
+  window.yoloFail = (message) => {
+    $('welcome').classList.add('gone');
+    setTimeout(() => render(message), 300);
+  };
+
+  if (STATE.mode === 'welcome') $('welcome').hidden = false;
+  else render(STATE.message);
+})();
+</script>
+</body></html>

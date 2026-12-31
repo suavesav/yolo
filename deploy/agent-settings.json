@@ -1,0 +1,106 @@
+{
+  "env": {
+    "NODE_USE_ENV_PROXY": "1"
+  },
+  "crossSessionInbound": "accept",
+  "autoMemoryEnabled": false,
+  "permissions": {
+    "blockWritesOutsideWorkingDirectories": true,
+    "allow": [],
+    "deny": [
+      "WebFetch",
+      "WebSearch",
+      "Read(~/.config/yolo/**)",
+      "Edit(~/.config/yolo/**)",
+      "Read(~/.kube/**)",
+      "Read(~/.docker/config.json)",
+      "Read(~/.netrc)",
+      "Read(~/.npmrc)",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.claude/.credentials.json)",
+      "Edit(~/.config/**)",
+      "Edit(~/.claude/sessions/**)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.claude/settings.local.json)",
+      "Edit(~/.claude/CLAUDE.md)",
+      "Edit(~/.claude/keybindings.json)",
+      "Edit(~/.claude/agents/**)",
+      "Edit(~/.claude/plugins/**)",
+      "Edit(~/.claude/hooks/**)",
+      "Edit(~/.claude/commands/**)",
+      "Edit(~/.claude/skills/**)",
+      "Edit(~/.claude.json)",
+      "Edit(~/.codex/**)",
+      "Edit(~/.ssh/**)",
+      "Edit(~/.gitconfig)",
+      "Edit(~/.zshenv)",
+      "Edit(~/.zprofile)",
+      "Edit(~/.zshrc)",
+      "Edit(~/.zlogin)",
+      "Edit(~/.bash_profile)",
+      "Edit(~/.bashrc)",
+      "Edit(~/.profile)",
+      "Edit(~/Library/LaunchAgents/**)",
+      "Edit(~/.local/bin/**)",
+      "Edit(//opt/homebrew/**)",
+      "Edit(//usr/local/**)"
+    ]
+  },
+  "sandbox": {
+    "enabled": true,
+    "failIfUnavailable": true,
+    "allowUnsandboxedCommands": false,
+    "filesystem": {
+      "allowRead": [],
+      "allowWrite": [],
+      "denyRead": [
+        "~/",
+        "~/.config/yolo",
+        "~/.ssh",
+        "~/.aws",
+        "~/.npmrc",
+        "~/.netrc",
+        "~/.docker/config.json",
+        "~/.kube",
+        "~/.claude/.credentials.json"
+      ],
+      "denyWrite": [
+        "~/.config/yolo",
+        "~/.zshenv",
+        "~/.zprofile",
+        "~/.zshrc",
+        "~/.zlogin",
+        "~/.bash_profile",
+        "~/.bashrc",
+        "~/.profile",
+        "~/.ssh",
+        "~/.gitconfig",
+        "~/.claude.json",
+        "~/.claude/sessions",
+        "~/.claude/settings.json",
+        "~/.claude/settings.local.json",
+        "~/.claude/CLAUDE.md",
+        "~/.claude/agents",
+        "~/.claude/plugins",
+        "~/.claude/hooks",
+        "~/.local/bin",
+        "~/Library/LaunchAgents",
+        "~/.claude/commands",
+        "~/.claude/skills",
+        "~/.claude/keybindings.json",
+        "~/.codex",
+        "/opt/homebrew",
+        "/usr/local"
+      ]
+    },
+    "network": {
+      "strictAllowlist": true,
+      "allowedDomains": [
+        "localhost",
+        "127.0.0.1"
+      ],
+      "allowLocalBinding": true
+    }
+  }
+}

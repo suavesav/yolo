@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="color-scheme" content="light dark">
+<title>Yolo</title>
+<style>
+{{CSS}}
+</style></head>
+<body>
+<section id="home">
+<div id="deploy" class="banner" hidden></div>
+<button id="pairhome" class="banner go" type="button" hidden><span>Pair this phone</span><span class="v" aria-hidden="true">›</span></button>
+<div id="grid" class="grid"></div>
+<div id="empty" class="empty" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="16.5" cy="7.5" r="3.6" fill="currentColor" stroke="none"/><path d="M12.5 11.5L4 20"/><path d="M15 14.5l-4.5 4.5"/><path d="M9.5 9L5 13.5"/></svg></div>
+<div class="dots"><i class="on"></i><i></i></div>
+<div role="status"><button id="homeline" class="mac" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5H18a1.5 1.5 0 0 1 1.5 1.5V15M4.5 6.5V16M2.5 19h16"/><path class="cross" d="M4 3l17 18"/></svg><span class="mw"><b></b><small></small></span><span class="mgo">What to check</span></button></div>
+</section>
+<button id="done" type="button" hidden>Done</button>
+<section id="log">
+<div id="loghdr" class="hdr"></div>
+<button id="appreload" class="banner go" type="button" hidden>Reload</button>
+<div id="logdeploy" class="banner" hidden></div>
+<div id="logchecks" class="checks" hidden></div>
+<div id="entries"></div>
+</section>
+<div id="hint" class="tip" hidden></div>
+<div id="around" class="around" hidden><b>Getting around</b>
+<div class="g"><i class="l"></i><div>Swipe in from the left edge<small>Leaves an app, back to this screen. A shake does the same.</small></div></div>
+<div class="g"><i class="r"></i><div>Swipe in from the right edge<small>Opens the log. Describe a change there.</small></div></div>
+<div class="g"><i class="h"></i><div>Hold an icon<small>Reorder or remove apps.</small></div></div>
+<button type="button">Got it</button></div>
+<div id="scrim" hidden></div>
+<div id="composer" hidden><div class="grab"></div><div role="status"><button id="cline" class="mac" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 5H18a1.5 1.5 0 0 1 1.5 1.5V15M4.5 6.5V16M2.5 19h16"/><path class="cross" d="M4 3l17 18"/></svg><span class="mw"><b></b><small></small></span><span class="mgo">What to check</span></button></div><div id="cthumbs" hidden></div><button id="lock" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 11h10a2 2 0 0 1 2 2v5.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V13a2 2 0 0 1 2-2zM8 11V8a4 4 0 0 1 8 0v3"/></svg><span class="w"></span><span class="go">Unlock</span></button><form><textarea id="text" rows="1" autocomplete="off" autocapitalize="sentences" enterkeyhint="send"></textarea><button id="send" type="submit">+</button></form>
+<div class="chips"><button id="cattach" type="button" class="chip" aria-label="Attach"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5l-8.6 8.6a5 5 0 0 1-7.1-7.1l8.6-8.6a3.3 3.3 0 0 1 4.7 4.7l-8.6 8.6a1.7 1.7 0 0 1-2.4-2.4l7.9-7.9"/></svg></span></button><input id="cfile" type="file" accept="image/*" multiple tabindex="-1" aria-hidden="true"><button id="cmodel" class="chip" type="button" aria-label="Model"><span></span></button><button id="ceffort" class="chip" type="button" aria-label="Effort"><span></span></button><button id="creview" class="chip" type="button" aria-label="Review" hidden><span></span></button><button id="cto" class="chip" type="button" aria-label="Send to" hidden><span></span></button></div><div id="cerr" hidden></div></div>
+<div id="sscrim" hidden></div>
+<div id="settings" class="sheet" hidden><div class="grab"></div>
+<div id="appearance" class="seg" hidden><button type="button" data-v="auto">Auto</button><button type="button" data-v="light">Light</button><button type="button" data-v="dark">Dark</button></div>
+<div class="rows"><button id="bchange" type="button"><span>Changes</span><span class="v"></span></button><button id="bnew" type="button"><span>New apps</span><span class="v"></span></button><div class="row"><span>Questions</span><div id="bask" class="seg mini"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div><div id="breviewrow" class="row" hidden><span>Review</span><div id="breview" class="seg mini"><button type="button" data-v="low">Low</button><button type="button" data-v="medium">Medium</button><button type="button" data-v="high">High</button></div></div><div id="bmergerow" class="row" hidden><span>Auto-merge</span><div id="bmerge" class="seg mini"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div></div>
+<div id="pairrows" class="rows" hidden><button id="pair" type="button"><span>Pair this phone</span><span class="v"></span></button></div>
+<div id="permrows" class="rows" hidden><button id="perms" type="button"><span>App permissions</span><span class="v">›</span></button></div>
+<div class="rows"><button id="brief" type="button"><span>Build brief</span><span class="v">›</span></button></div>
+<div class="rows"><button id="how" type="button">How it works</button><button id="intro" type="button" hidden>Replay intro</button></div>
+<div id="versionrows" class="rows" hidden><div id="version" class="row"><span>Version</span><span class="v"></span></div><div id="shellold" class="row" hidden><span>iPhone app</span><span class="v"></span></div></div></div>
+<div id="briefsheet" class="sheet" hidden><div class="grab"></div><div class="stitle">Build brief</div>
+<details id="briefcore" class="rows"><summary>Rules every build follows</summary><pre id="briefcoretext"></pre></details>
+<div class="bnote">These rules change only through a build you merge.</div>
+<div id="briefro" class="bnote" hidden>Edit your notes on a paired phone, or in ~/.config/yolo/brief.md.</div>
+<div class="blabel"><label for="briefnotes">Your notes</label><span id="briefcount"></span></div>
+<textarea id="briefnotes" rows="5" maxlength="4000" autocomplete="off" autocapitalize="sentences" disabled></textarea>
+<div id="brieferr" hidden></div>
+<div class="bacts"><button id="briefreset" type="button">Reset to default</button><button id="briefsave" type="button" class="primary">Save</button></div></div>
+<div id="appopts" class="sheet" hidden><div class="grab"></div><div id="aoname" class="stitle"></div>
+<div class="rows"><button id="aomodel" type="button"><span>Model</span><span class="v"></span></button><button id="aoeffort" type="button"><span>Effort</span><span class="v"></span></button><div class="row"><span>Questions</span><div id="aoask" class="seg mini"><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div><div id="aomergerow" class="row" hidden><span>Auto-merge</span><div id="aomerge" class="seg mini"><button type="button" data-v="">Default</button><button type="button" data-v="1">On</button><button type="button" data-v="0">Off</button></div></div></div></div>
+<div id="macsheet" class="sheet" role="dialog" aria-labelledby="mactitle" hidden><div class="grab"></div><div id="mactitle" tabindex="-1"></div><p id="macwhy"></p><ol id="macsteps"></ol><button id="macretry" type="button">Try again</button><div id="maclast"></div></div>
+<div id="toast" role="status" hidden></div>
+<div id="mscrim" hidden></div>
+<div id="menu" class="menu" hidden></div>
+<script type="application/json" id="data">{{DATA}}</script>
+<script src="launcher/model.js"></script>
+<script src="launcher/launcher.js"></script>
+</body></html>

@@ -1,0 +1,8 @@
+{
+  "server": "https://your-mac.your-tailnet.ts.net:4790/",
+  "team": "ABCDE12345",
+  "bundleId": "yolo.yourname",
+  "solo": null,
+  "notify": null,
+  "agent": "claude"
+}
