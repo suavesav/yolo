@@ -3,7 +3,7 @@
 Build your own iPhone apps by describing them.
 See more at [yolo.savinay.org](https://yolo.savinay.org).
 
-[![Demo: type what you want, your Mac builds the app, you try it and merge it, and it is on your phone](docs/demo.gif)](https://yolo.savinay.org)
+<a href="https://yolo.savinay.org"><img src="docs/demo.gif" width="480" alt="Demo: describe an app and your Mac builds it, try it and keep it, then change the app, and change yolo"></a>
 
 yolo is one iOS app, installed once on your phone. Inside it is a home screen
 of small apps that live on your Mac. Tap +, describe the app you want, and a
